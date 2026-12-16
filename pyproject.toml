@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commitscape"
+version = "0.1.0"
+description = "Your GitHub contributions as animated terminal art: a landscape and a galaxy."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["textual>=0.80", "rich>=13"]
+keywords = ["tui", "textual", "github", "ascii-art", "terminal"]
+classifiers = [
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+commitscape = "commitscape.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+commitscape = ["data/*.json"]
