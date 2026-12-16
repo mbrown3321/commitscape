@@ -2,7 +2,7 @@
 
 **A year of your GitHub contributions, replayed as terminal art.**
 
-![commitscape demo](docs/demo.gif)
+![commitscape demo](https://raw.githubusercontent.com/mbrown3321/commitscape/main/docs/demo.gif)
 
 commitscape turns a GitHub contribution calendar into two animated scenes:
 
@@ -11,7 +11,7 @@ commitscape turns a GitHub contribution calendar into two animated scenes:
 
 | Landscape (`dusk`) | Starfield (`night`) |
 | --- | --- |
-| ![Landscape view](docs/landscape.svg) | ![Starfield view](docs/starfield.svg) |
+| ![Landscape view](https://raw.githubusercontent.com/mbrown3321/commitscape/main/docs/landscape.svg) | ![Starfield view](https://raw.githubusercontent.com/mbrown3321/commitscape/main/docs/starfield.svg) |
 
 Built with [Textual](https://github.com/Textualize/textual). It runs offline on bundled sample data, so you can try it without a network connection or a token.
 
@@ -20,8 +20,10 @@ Built with [Textual](https://github.com/Textualize/textual). It runs offline on 
 Requires Python 3.9+.
 
 ```bash
-pipx install git+https://github.com/mbrown3321/commitscape
+pipx install commitscape
 ```
+
+Or the latest code from GitHub: `pipx install git+https://github.com/mbrown3321/commitscape`.
 
 From a checkout:
 
@@ -70,7 +72,7 @@ With no username, commitscape asks GitHub whose token it has and shows that acco
 
 ## Making a README GIF
 
-[`docs/demo.tape`](docs/demo.tape) is a [vhs](https://github.com/charmbracelet/vhs) script. It replays the landscape, switches theme, then shows the starfield forming, all from the offline sample. From the repo root, after the install steps above:
+[`docs/demo.tape`](https://github.com/mbrown3321/commitscape/blob/main/docs/demo.tape) is a [vhs](https://github.com/charmbracelet/vhs) script. It replays the landscape, switches theme, then shows the starfield forming, all from the offline sample. From the repo root, after the install steps above:
 
 ```bash
 brew install vhs   # or see the vhs README for other platforms
@@ -108,6 +110,14 @@ The renderers do not depend on Textual, so adding a view means writing one funct
 - Weather in the landscape from issues and pull requests
 - Releases on PyPI and Homebrew
 
+## Releasing
+
+Releases go to [PyPI](https://pypi.org/project/commitscape/) through GitHub Actions with trusted publishing (no API tokens). Bump `version` in `pyproject.toml` and `src/commitscape/__init__.py`, push, then:
+
+```bash
+gh release create v0.1.1 --generate-notes
+```
+
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/mbrown3321/commitscape/blob/main/LICENSE)
